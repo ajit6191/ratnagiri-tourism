@@ -15,7 +15,7 @@ const Navbar = () => {
     const fetchUser = async () => {
       if (!userId) return;
       try {
-        const res = await axios.get(`/api/v1/users/userDetails/${userId}`);
+        const res = await axios.get(`http://localhost:3000/api/v1/users/userDetails/${userId}`);
         setUser(res.data);
       } catch (err) {
         console.error("Error fetching user:", err.response?.data?.message || err.message);
@@ -60,7 +60,7 @@ const Navbar = () => {
           {/* Desktop Menu */}
           <div className="hidden sm:flex items-center space-x-4 text-base">
             <Link to="/home" className="hover:text-orange-400 transition">Home</Link>
-            <Link to="/tehsils" className="hover:text-orange-400 transition">Tehsils</Link>
+            <Link to="/tehsils" className="hover:text-orange-400 transition">Places</Link>
             <Link to="/about" className="hover:text-orange-400 transition">About Us</Link>
             <Link to="/contact" className="hover:text-orange-400 transition">Contact</Link>
             <Link to="/review" className="hover:text-orange-400 transition">Review</Link>

@@ -12,7 +12,7 @@ const Footer = () => {
             contact us
           </h2>
           <p>Email: info@ratnagiritourism.in</p>
-          <p>Contact No.: +91 7897455612</p>
+          <p>Contact No.: +91 8468835024</p>
         </div>
 
         {/* Quick Links Section */}

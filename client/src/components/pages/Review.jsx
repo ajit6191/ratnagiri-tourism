@@ -54,7 +54,7 @@ const ReviewPage = () => {
     };
 
     try {
-      const response = await axios.post("/api/v1/users/reviews", requestData);
+      const response = await axios.post("http://localhost:3000/api/v1/users/reviews", requestData);
       setReviews([response.data, ...reviews]);
       toast.success("Thank you for your review! 🌴");
 
@@ -74,7 +74,7 @@ const ReviewPage = () => {
 
   const getReviews = async () => {
     try {
-      let res = await axios.get("/api/v1/users/getReviews");
+      let res = await axios.get("http://localhost:3000/api/v1/users/getReviews");
       setReviews(res.data.data);
     } catch (error) {
       console.log(error, "error");

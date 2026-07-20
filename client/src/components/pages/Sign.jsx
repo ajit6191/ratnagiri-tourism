@@ -20,7 +20,7 @@ export default function Sign() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("/api/v1/users/register", formData);
+      const res = await axios.post("http://localhost:3000/api/v1/users/register", formData);
       toast.success(res.data.message || "Registration successful! 🎉");
       navigate("/login");
     } catch (error) {

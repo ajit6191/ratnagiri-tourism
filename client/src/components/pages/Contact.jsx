@@ -16,7 +16,7 @@ function handleChange(e){
 
 function handleSubmit(e){
   e.preventDefault();
-  axios.post("/api/v1/users/contact",formData)
+  axios.post("http://localhost:3000/api/v1/users/contact",formData)
   .then((result)=>console.log(result))
   .catch((err)=>console.log(err));
   alert("Contact details submitted");

@@ -24,7 +24,7 @@ const Profile = () => {
 
   const handleWishlist = async (experience) => {
     try {
-      const res = await axios.post("/api/v1/users/favourites", {
+      const res = await axios.post("http://localhost:3000/api/v1/users/favourites", {
         userId,
         tour: experience,
       });
@@ -53,7 +53,7 @@ const Profile = () => {
     const fetchWishlist = async () => {
       if (!userId) return;
       try {
-        const res = await axios.get(`/api/v1/users/getAllFavourites/${userId}`);
+        const res = await axios.get(`http://localhost:3000/api/v1/users/getAllFavourites/${userId}`);
         setWishlist(res.data.favorites || []);
       } catch (err) {
         console.error("Error fetching wishlist:", err);
@@ -66,7 +66,7 @@ const Profile = () => {
     const fetchUser = async () => {
       if (!userId) return;
       try {
-        const res = await axios.get(`/api/v1/users/userDetails/${userId}`);
+        const res = await axios.get(`http://localhost:3000/api/v1/users/userDetails/${userId}`);
         setUser(res.data);
       } catch (err) {
         console.error("Error fetching user details:", err);
@@ -80,7 +80,7 @@ const Profile = () => {
     const fetchBookings = async () => {
       if (!userId) return;
       try {
-        const res = await axios.get(`/api/v1/users/bookingDetails/${userId}`);
+        const res = await axios.get(`http://localhost:3000/api/v1/users/bookingDetails/${userId}`);
         setBookings(res.data.bookings || []);
       } catch (err) {
         console.error("Error fetching bookings:", err);
@@ -112,7 +112,7 @@ const Profile = () => {
   const handleCancelBooking = async () => {
     if (!bookingToCancel) return;
     try {
-      await axios.delete(`/api/v1/users/deleteBooking/${bookingToCancel}`);
+      await axios.delete(`http://localhost:3000/api/v1/users/deleteBooking/${bookingToCancel}`);
       setBookings((prev) => prev.filter((b) => b._id !== bookingToCancel));
       toast.success("Booking cancelled successfully!");
     } catch (err) {

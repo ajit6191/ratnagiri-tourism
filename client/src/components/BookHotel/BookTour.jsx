@@ -69,7 +69,7 @@ const BookTour = () => {
   useEffect(() => {
     const fetchWishlist = async () => {
       try {
-        const res = await axios.get(`/api/v1/users/favourites/${userId}`);
+        const res = await axios.get(`http://localhost:3000/api/v1/users/favourites/${userId}`);
         const wishlistTitles = res.data.favorites.map((fav) => fav.tour.title);
         setWishlist(wishlistTitles);
         localStorage.setItem("wishlist", JSON.stringify(wishlistTitles));
@@ -88,7 +88,7 @@ const BookTour = () => {
 
   const handleWishlist = async (experience) => {
     try {
-      const res = await axios.post("/api/v1/users/favourites", {
+      const res = await axios.post("http://localhost:3000/api/v1/users/favourites", {
         userId,
         tour: experience,
       });

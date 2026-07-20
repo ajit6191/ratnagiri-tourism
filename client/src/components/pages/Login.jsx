@@ -25,7 +25,7 @@ function Login() {
     }
 
     try {
-      const response = await axios.post("/api/v1/users/login", formData);
+      const response = await axios.post("http://localhost:3000/api/v1/users/login", formData);
       console.log(response);
       if (response.data.success) {
         sessionStorage.setItem("userId", response.data.users._id);

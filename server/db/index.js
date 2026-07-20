@@ -7,8 +7,8 @@ import { DB_NAME } from '../constant.js';
 
 const connectDB = async () => {
     try{
-        console.log(`${process.env.MONGODB_URI}/${DB_NAME}`)
-         const connectionInstance = await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`); // This is the connection string   
+        // console.log(`${process.env.MONGODB_URI}/${DB_NAME}`)
+         const connectionInstance = await mongoose.connect("mongodb://localhost:27017/Tourism"); // This is the connection string   
          console.log(`MongoDB connected !! HOST :${connectionInstance.connection.host}`);    
         //  console.log(DB_NAME);
     }catch(err){

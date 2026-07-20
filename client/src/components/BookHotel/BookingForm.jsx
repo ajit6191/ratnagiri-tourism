@@ -30,7 +30,7 @@ const BookingForm = ({ isOpen, onClose, tour }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post("/api/v1/users/storetour", formData, {
+      const response = await axios.post("http://localhost:3000/api/v1/users/storetour", formData, {
         headers: { "Content-Type": "application/json" },
       });
 
